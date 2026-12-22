@@ -8,6 +8,6 @@ namespace WinFormsApp2
 {
   public class Calculator
   {
-    public int Add(int a, int b) => a - b;
+    public int Add(int a, int b) => a + b;
   }
 }
