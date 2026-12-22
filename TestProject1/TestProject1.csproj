@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\WinFormsApp2\WinFormsApp2.csproj" />
+    <ProjectReference Include="..\WinFormsApp2.Core\WinFormsApp2.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

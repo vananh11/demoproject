@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="GrapeCity.Spread.WinForms" Version="20.0.0.485" />
-    <PackageReference Include="Mescius.Spreadsheet.Core" Version="20.0.0.485" />
+    <PackageReference Include="GrapeCity.Spread.WinForms" Version="20.0.0.531" />
+    <PackageReference Include="Mescius.Spreadsheet.Core" Version="20.0.0.531" />
   </ItemGroup>
 
 </Project>
