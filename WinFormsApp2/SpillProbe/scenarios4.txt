@@ -1,0 +1,32 @@
+# Round 4: is AddDataField lost whenever the pivot is blocked?
+
+@ R01 laid-out pivot gets blocked by a constant, AddDataField while blocked, constant cleared
+data
+pivot I1 Country Amount
+set J7 x
+orient Product Row
+adddata Prices
+info
+clear J7
+info
+dump H1:L11
+
+@ R02 pivot created over a spill (blocked), formula removed, refresh
+data
+f2 H3 =SEQUENCE(1,3)
+pivot I1 Country Amount
+info
+clear H3
+refresh
+info
+dump H1:K6
+
+@ R03 pivot blocked by Page move (button1), AddDataField while blocked, refresh
+data
+pivot I1 Country Amount
+orient Product Page
+adddata Prices
+info
+refresh
+info
+dump I1:K8

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsApp2", "WinFormsApp2\WinFormsApp2.csproj", "{F982DAC1-2CD4-495B-9228-D4CAEA0759DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject1", "TestProject1\TestProject1.csproj", "{929A3A69-650E-4B10-A6B8-01CF476DDBB9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F982DAC1-2CD4-495B-9228-D4CAEA0759DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F982DAC1-2CD4-495B-9228-D4CAEA0759DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F982DAC1-2CD4-495B-9228-D4CAEA0759DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F982DAC1-2CD4-495B-9228-D4CAEA0759DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{929A3A69-650E-4B10-A6B8-01CF476DDBB9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{929A3A69-650E-4B10-A6B8-01CF476DDBB9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{929A3A69-650E-4B10-A6B8-01CF476DDBB9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{929A3A69-650E-4B10-A6B8-01CF476DDBB9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {024666DB-B6D5-4BC3-84E4-FBAD9CFA9534}
+	EndGlobalSection
+EndGlobal

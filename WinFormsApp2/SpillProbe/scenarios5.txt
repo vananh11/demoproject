@@ -1,0 +1,16 @@
+# Round 5: does PivotCaches.Create return null (instead of throwing) for unusable sources?
+
+@ T01 empty source range
+cachecheck A1:G6
+
+@ T02 valid source range
+data
+cachecheck A1:G6
+
+@ T03 spill reference and name pointing to a spill range
+data
+f2 A10 =FILTER(A1:G6,E1:E6<>"")
+cachecheck Sheet1!A10#
+name SrcSpill =Sheet1!$A$10#
+cachecheck SrcSpill
+cachecheck A10:G15

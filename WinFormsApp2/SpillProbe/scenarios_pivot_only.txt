@@ -1,0 +1,46 @@
+# Pivot-only scenarios (no dynamic arrays) that Excel 2019 can run, for comparison with Spread.
+
+@ P11 Product -> Page then Hidden (button1), no spill: where does the pivot go?
+data
+pivot I1 Country Amount
+ranges
+orient Product Page
+ranges
+dump I1:J8
+orient Product Hidden
+ranges
+dump I1:J8
+
+@ Q01 control: pivot at I3 (room above), Product -> Page, no obstacle
+data
+pivot I3 Country Amount
+orient Product Page
+ranges
+dump I1:J8
+
+@ P07 pivot grows into another pivot
+data
+pivot I1 Country Amount
+pivotn PT2 L1 Seller Amount
+use PT1
+orient Product Column
+ranges
+use PT2
+ranges
+dump I1:Q8
+
+@ P13 page-filter area overlaps a constant
+data
+pivot I3 Country Amount
+set J1 keep
+orient Product Page
+ranges
+dump H1:K8
+
+@ Q07 pivot built unblocked, grows into a constant (Excel asks to replace)
+data
+pivot I1 Country Amount
+set J7 x
+orient Product Row
+ranges
+dump H1:K11

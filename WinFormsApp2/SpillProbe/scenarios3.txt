@@ -1,0 +1,90 @@
+# Round 3: narrowing down.
+
+@ Q01 control: pivot at I3 (room above), Product -> Page, no obstacle
+data
+pivot I3 Country Amount
+orient Product Page
+ranges
+dump I1:J8
+
+@ Q02 pivot at I1, Product -> Page, then refresh
+data
+pivot I1 Country Amount
+orient Product Page
+ranges
+refresh
+ranges
+dump I1:J8
+
+@ Q03 pivot at I1, Seller -> Page (other field)
+data
+pivot I1 Country Amount
+orient Seller Page
+ranges
+dump I1:J8
+
+@ Q04 pivot created over a constant, constant cleared, data field count, then refresh
+data
+set J3 x
+pivot I1 Country Amount
+info
+clear J3
+ranges
+info
+refresh
+ranges
+info
+dump H1:K6
+
+@ Q05 blocked by spill, formula deleted, then full calc
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+clear H7
+calc
+ranges
+
+@ Q06 blocked by spill, formula deleted, then touch pivot (rowgrand off)
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+clear H7
+rowgrand off
+ranges
+dump H1:K11
+
+@ Q07 pivot built unblocked, grows into a constant, constant cleared
+data
+pivot I1 Country Amount
+set J7 x
+orient Product Row
+ranges
+info
+clear J7
+ranges
+info
+dump H1:K11
+
+@ Q08 save states for Excel check
+data
+pivot I1 Country Amount
+orient Product Page
+ranges
+save Q08_page_blocked.xlsx
+
+@ Q09 save blocked-by-spill state for Excel check
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+ranges
+save Q09_spill_blocked.xlsx
+
+@ Q10 save blocked-by-constant state for Excel check
+data
+set J3 x
+pivot I1 Country Amount
+ranges
+save Q10_const_blocked.xlsx

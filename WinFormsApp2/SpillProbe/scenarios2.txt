@@ -1,0 +1,181 @@
+# Round 2: consistency checks of Spread's "blocked pivot = #SPILL!" behavior.
+# Blocked setup used below: pivot I1 (Country) + H7 =SEQUENCE(1,3) (H7:J7), then Product -> Row
+# needs I1:J10 -> overlaps I7:J7 -> pivot shows #SPILL! at I1.
+
+@ P01 recover after the blocking spill formula is deleted
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+ranges
+clear H7
+ranges
+dump H1:K11
+
+@ P02 pivot created over a constant, then constant cleared
+data
+set J3 x
+pivot I1 Country Amount
+ranges
+dump H1:K6
+clear J3
+ranges
+dump H1:K6
+
+@ P03 recover after the blocking spill shrinks (SEQUENCE(1,N1), N1 3->1)
+data
+pivot I1 Country Amount
+set N1 3
+f2 H7 =SEQUENCE(1,N1)
+orient Product Row
+ranges
+set N1 1
+ranges
+fx H7
+dump H1:K11
+
+@ P04 recover after pivot layout shrinks to fit (field removed)
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+ranges
+orient Product Hidden
+ranges
+dump H1:K8
+
+@ P05 recover after pivot is filtered to fit (hide USA)
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+ranges
+hide Country USA
+ranges
+dump H1:K8
+
+@ P06 formulas that reference a blocked pivot
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+ranges
+f2 L1 =ISERROR(I1)
+f2 L2 =ERROR.TYPE(I1)
+f2 L3 =I1
+f2 L4 =ISBLANK(I2)
+f2 L5 =COUNTA(I1:J10)
+f2 L6 =GETPIVOTDATA("Sum of Amount",I1)
+f2 L7 =ISTEXT(I1)
+f2 L8 =ISERROR(H7)
+dump L1:L8
+
+@ P07 pivot grows into another pivot
+data
+pivot I1 Country Amount
+pivotn PT2 L1 Seller Amount
+use PT1
+orient Product Column
+ranges
+use PT2
+ranges
+dump I1:Q8
+
+@ P08 blocked pivot, insert row 1, then delete the blocking row
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+ranges
+insertrow 1
+ranges
+fx H8
+deleterow 8
+ranges
+dump H1:K12
+
+@ P09 blocked pivot saved + reopened, then obstacle removed
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+ranges
+save P09.xlsx
+open P09.xlsx
+ranges
+fx H7
+clear H7
+ranges
+dump H1:K11
+
+@ P10 blocked pivot recovers when column grand total is turned off
+data
+pivot I1 Country Amount
+f2 H6 =SEQUENCE(1,3)
+orient Product Column
+ranges
+colgrand off
+ranges
+dump H1:O7
+
+@ P11 Product -> Page then Hidden (button1), no spill: where does the pivot go?
+data
+pivot I1 Country Amount
+ranges
+orient Product Page
+ranges
+dump I1:J8
+orient Product Hidden
+ranges
+dump I1:J8
+
+@ P12 page-filter area overlaps a spill range
+data
+pivot I3 Country Amount
+f2 H1 =SEQUENCE(1,3)
+fx H1
+orient Product Page
+ranges
+fx H1
+dump H1:K8
+
+@ P13 page-filter area overlaps a constant
+data
+pivot I3 Country Amount
+set J1 keep
+orient Product Page
+ranges
+dump H1:K8
+
+@ P14 typing into the #SPILL! cell of a blocked pivot, then clearing it
+data
+f2 H3 =SEQUENCE(1,3)
+pivot I1 Country Amount
+ranges
+set I1 hello
+ranges
+dump H1:K6
+clear I1
+clear H3
+ranges
+dump H1:K6
+
+@ P15 spill range as pivot source (sheet-qualified ref and defined name)
+data
+f2 A10 =FILTER(A1:G6,E1:E6<>"")
+pivotsrc Sheet1!A10# I1 Country Amount
+ranges
+name SrcSpill =Sheet1!$A$10#
+pivotsrc SrcSpill L1 Country Amount
+ranges
+dump I1:M6
+
+@ P16 blocked pivot then refresh after obstacle removed
+data
+pivot I1 Country Amount
+f2 H7 =SEQUENCE(1,3)
+orient Product Row
+clear H7
+refresh
+ranges
+dump H1:K11
